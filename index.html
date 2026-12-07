@@ -155,15 +155,18 @@ document.getElementById('loadOrder').innerText=p.get('order')||'No Order';
 document.getElementById('loadAmt').innerText='PKR '+(p.get('amount')||'--')+' • '+(p.get('method')||'');
 let logo=document.getElementById('mlogo'),name=document.getElementById('mname');
 function showLogo(){
+name.style.display='none';
+logo.style.display='block';
+logo.style.background='#fff';
+logo.style.padding='4px 8px';
+logo.style.borderRadius='10px';
 if(m.includes('jazz')){
-logo.src='https://i.ibb.co/3yQ8Z0v/jazzcash.png';
-logo.style.display='block'; name.style.display='none';
-logo.onerror=()=>{logo.style.display='none';name.innerText='🟥 JazzCash';name.style.color='#d8232a';name.style.display='block';}
+logo.src='https://upload.wikimedia.org/wikipedia/commons/4/41/JazzCash_logo_%282025%29.png';
+logo.onerror=()=>{logo.style.display='none';name.style.display='block';name.innerHTML='<span style="background:#d8232a;color:#fff;padding:6px 12px;border-radius:10px;font-size:16px">📱 JazzCash</span>';}
 }else if(m.includes('easy')){
-logo.src='https://i.ibb.co/6b8JxJ0/easypaisa.png';
-logo.style.display='block'; name.style.display='none';
-logo.onerror=()=>{logo.style.display='none';name.innerText='🟩 easypaisa';name.style.color='#00a651';name.style.display='block';}
-}else{name.innerText=p.get('method')||'';name.style.display='block';}
+logo.src='https://upload.wikimedia.org/wikipedia/commons/9/9c/Easypaisa_Digital_Bank_logo.png';
+logo.onerror=()=>{logo.style.display='none';name.style.display='block';name.innerHTML='<span style="background:#00a651;color:#fff;padding:6px 12px;border-radius:10px;font-size:16px">💚 easypaisa</span>';}
+}else{logo.style.display='none';name.style.display='block';name.innerText=p.get('method')||'';}
 }
 showLogo();
 function sleep(ms){return new Promise(r=>setTimeout(r,ms));}
@@ -186,10 +189,7 @@ await sleep(700);
 }
 document.getElementById('bar').style.width='100%';
 if(!data){show404();return;}
-if(data.expires_at && new Date(data.expires_at) < new Date()){
-sb.from('deposits').update({status:'expired'}).eq('order_no',ORDER_NO).then(()=>{});
-ORDER_NO='';document.getElementById('ord').innerText='Expired';show404();setTimeout(()=>{closePage();},2000);return;
-}
+if(data.status==='expired'){show404();setTimeout(()=>{closePage();},2000);return;}
 if(data.status==='approved'){
 document.getElementById('amt').innerText=data.amount;
 document.getElementById('ord').innerText=data.order_no;
@@ -203,16 +203,13 @@ m=(data.method||'').toLowerCase();
 showLogo();
 document.querySelectorAll('.mth2').forEach(e=>e.innerText=data.method);
 showMain();
-startTimer(data.expires_at);
+startTimer();
 }
 checkOrder();
 let s=840;
-function startTimer(expires_at){
-if(expires_at){
-let left=Math.floor((new Date(expires_at)-new Date())/1000);
-if(left<=0){show404();return;}
-s=left;
-}
+function startTimer(){
+s=840;
+document.getElementById('t').innerText='14:00';
 if(TIMER_ID) clearInterval(TIMER_ID);
 TIMER_ID=setInterval(()=>{
 s--;
@@ -239,7 +236,7 @@ let num = document.getElementById('mynum').value.replace(/\D/g,'');
 if(!orderNo){show404();return;}
 let {data:chk}=await sb.from('deposits').select('*').eq('order_no',orderNo).maybeSingle();
 if(!chk){show404();return;}
-if(chk.expires_at && new Date(chk.expires_at) < new Date()){show404();return;}
+if(chk.status==='expired'){show404();return;}
 let {error} = await sb.from('deposits').update({ number: num, trx_id: t, status: 'pending' }).eq('order_no', orderNo);
 if(error){alert('Submit nahi hua: '+error.message);return;}
 if(TIMER_ID) clearInterval(TIMER_ID);
