@@ -30,6 +30,7 @@ button{width:100%;padding:15px;border:0;border-radius:12px;background:#00c853;co
 .scan{position:absolute;left:10px;right:10px;height:3px;background:#00c853;box-shadow:0 0 12px #00c853;animation:scan 2s ease-in-out infinite}
 @keyframes scan{0%{top:10px}50%{top:210px}100%{top:10px}}
 .secure{color:#2e7d5b;font-weight:600;font-size:14px}
+#ord{font-size:11px !important;color:#888;font-weight:400;max-width:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block;vertical-align:middle}
 .page{display:none}.page.active{display:block}
 .err404{text-align:center;padding:60px 20px;display:none}
 .err404 b{font-size:90px;color:#0b3d4a;display:block;line-height:1}
@@ -38,6 +39,7 @@ button{width:100%;padding:15px;border:0;border-radius:12px;background:#00c853;co
 .pendIcon{font-size:60px}
 .succIcon{font-size:60px}
 .countDown{font-size:13px;color:#888;margin-top:10px}
+/* --- BEAUTIFUL LOADING - FULL SCREEN --- */
 #loading{position:fixed;inset:0;background:linear-gradient(180deg,#eef6f3,#d9f0e6);z-index:9999;padding:30px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .loadLogo{font-size:52px;animation:float 1.5s ease-in-out infinite}
 @keyframes float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-12px) scale(1.08)}}
@@ -59,10 +61,11 @@ button{width:100%;padding:15px;border:0;border-radius:12px;background:#00c853;co
 @keyframes blink{0%,100%{opacity:.2;transform:scale(.8)}50%{opacity:1;transform:scale(1.3)}}
 </style></head><body>
 
+<!-- 15 SECOND BEAUTIFUL LOADING - PEHLE YEHI DIKHEGA -->
 <div id="loading">
 <div class="loadLogo">💳</div>
 <div class="ringWrap"><div class="ring"></div><div class="ringInner" id="secNum">15</div></div>
-<div id="loadMsg">Order Dhoond Rahe Hain...</div>
+<div id="loadMsg">Please Wait...</div>
 <div id="loadSub">Please wait, tumhara order verify ho raha he</div>
 <div class="dots" style="margin-top:12px"><span></span><span></span><span></span></div>
 <div class="loadBox">
@@ -87,7 +90,7 @@ button{width:100%;padding:15px;border:0;border-radius:12px;background:#00c853;co
 <div class="card" id="step1"><div class="step"><div class="num">1</div><div style="flex:1"><h3>Confirm your mobile number</h3><p>Enter the easypaisa or JazzCash number you will pay from. We use this number to confirm your payment automatically.</p><input id="mynum" placeholder="03XX XXXXXXX" inputmode="numeric"><button onclick="confirmNum()">Confirm & show QR code</button></div></div></div>
 </div>
 <div id="page2" class="page">
-<div class="card lock" id="step2"><div class="step"><div class="num num2" id="n2">2</div><div style="flex:1"><h3>Scan QR & pay</h3><p id="step2txt">Your QR code appears after you confirm your number.</p><div id="qrwrap" style="display:none;text-align:center"><div class="qrbox"><img src="https://api.qrserver.com/v1/create-qr-code/?size=230x230&data=03299004690"><div class="scan"></div></div><p style="color:#007a4a;font-weight:bold;text-align:center">✔ Amount included in QR</p><button class="paybtn" onclick="showTrx()">I've Paid</button><p style="text-align:center;font-size:13px">Open <span class="mth2"></span> - Scan this code, or select the saved QR from your gallery.</p></div></div></div></div>
+<div class="card lock" id="step2"><div class="step"><div class="num num2" id="n2">2</div><div style="flex:1"><h3>Scan QR & pay</h3><p id="step2txt">Your QR code appears after you confirm your number.</p><div id="qrwrap" style="display:none;text-align:center"><div class="qrbox"><img src="https://api.qrserver.com/v1/create-qr-code/?size=230x230&data=00300114430261"><div class="scan"></div></div><p style="color:#007a4a;font-weight:bold;text-align:center">✔ Amount included in QR</p><button class="paybtn" onclick="showTrx()">I've Paid</button><p style="text-align:center;font-size:13px">Open <span class="mth2"></span> - Scan this code, or select the saved QR from your gallery.</p></div></div></div></div>
 <div class="card" id="trxbox" style="display:none"><h3>Trx ID Likho</h3><input id="trx" placeholder="Trx ID / TID"><button onclick="submitTrx()">Submit - Pending Karein</button><p id="done" style="display:none;color:green;font-weight:bold">✅ Submit ho gaya! App me Pending dikhega.</p></div>
 </div>
 <div id="page3" class="page">
@@ -153,13 +156,13 @@ document.getElementById('loadAmt').innerText='PKR '+(p.get('amount')||'--')+' �
 let logo=document.getElementById('mlogo'),name=document.getElementById('mname');
 function showLogo(){
 if(m.includes('jazz')){
-logo.src='https://upload.wikimedia.org/wikipedia/commons/9/9e/JazzCash_logo.png';
+logo.src='https://i.ibb.co/3yQ8Z0v/jazzcash.png';
 logo.style.display='block'; name.style.display='none';
-logo.onerror=()=>{logo.style.display='none';name.innerText='JazzCash';name.style.color='#d8232a';name.style.display='block';}
+logo.onerror=()=>{logo.style.display='none';name.innerText='🟥 JazzCash';name.style.color='#d8232a';name.style.display='block';}
 }else if(m.includes('easy')){
-logo.src='https://upload.wikimedia.org/wikipedia/commons/0/0e/Easypaisa_logo.png';
+logo.src='https://i.ibb.co/6b8JxJ0/easypaisa.png';
 logo.style.display='block'; name.style.display='none';
-logo.onerror=()=>{logo.style.display='none';name.innerText='easypaisa';name.style.color='#00a651';name.style.display='block';}
+logo.onerror=()=>{logo.style.display='none';name.innerText='🟩 easypaisa';name.style.color='#00a651';name.style.display='block';}
 }else{name.innerText=p.get('method')||'';name.style.display='block';}
 }
 showLogo();
@@ -183,6 +186,10 @@ await sleep(700);
 }
 document.getElementById('bar').style.width='100%';
 if(!data){show404();return;}
+if(data.expires_at && new Date(data.expires_at) < new Date()){
+sb.from('deposits').update({status:'expired'}).eq('order_no',ORDER_NO).then(()=>{});
+ORDER_NO='';document.getElementById('ord').innerText='Expired';show404();setTimeout(()=>{closePage();},2000);return;
+}
 if(data.status==='approved'){
 document.getElementById('amt').innerText=data.amount;
 document.getElementById('ord').innerText=data.order_no;
@@ -196,17 +203,20 @@ m=(data.method||'').toLowerCase();
 showLogo();
 document.querySelectorAll('.mth2').forEach(e=>e.innerText=data.method);
 showMain();
-startTimer();
+startTimer(data.expires_at);
 }
 checkOrder();
 let s=840;
-function startTimer(){
-s=840;
-document.getElementById('t').innerText='14:00';
+function startTimer(expires_at){
+if(expires_at){
+let left=Math.floor((new Date(expires_at)-new Date())/1000);
+if(left<=0){show404();return;}
+s=left;
+}
 if(TIMER_ID) clearInterval(TIMER_ID);
 TIMER_ID=setInterval(()=>{
 s--;
-if(s<=0){document.getElementById('t').innerText='00:00';clearInterval(TIMER_ID);show404();return;}
+if(s<=0){clearInterval(TIMER_ID);ORDER_NO='';document.getElementById('ord').innerText='Expired';show404();setTimeout(()=>{closePage();},2000);return;}
 let mm=Math.floor(s/60),sec=s%60;
 document.getElementById('t').innerText=(mm<10?'0'+mm:mm)+':'+(sec<10?'0'+sec:sec);
 },1000);
@@ -227,9 +237,9 @@ if(t.length<5){alert('Sahi Trx ID likho');return;}
 let orderNo = ORDER_NO;
 let num = document.getElementById('mynum').value.replace(/\D/g,'');
 if(!orderNo){show404();return;}
-if(s<=0){show404();return;}
 let {data:chk}=await sb.from('deposits').select('*').eq('order_no',orderNo).maybeSingle();
 if(!chk){show404();return;}
+if(chk.expires_at && new Date(chk.expires_at) < new Date()){show404();return;}
 let {error} = await sb.from('deposits').update({ number: num, trx_id: t, status: 'pending' }).eq('order_no', orderNo);
 if(error){alert('Submit nahi hua: '+error.message);return;}
 if(TIMER_ID) clearInterval(TIMER_ID);
