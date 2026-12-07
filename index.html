@@ -27,8 +27,6 @@ button{width:100%;padding:15px;border:0;border-radius:12px;background:#00c853;co
 .paybtn{background:#007a4a}
 .qrbox{position:relative;width:230px;margin:10px auto;overflow:hidden;border-radius:12px}
 .qrbox img{width:230px;background:white;padding:10px;box-sizing:border-box;display:block}
-.scan{position:absolute;left:10px;right:10px;height:3px;background:#00c853;box-shadow:0 0 12px #00c853;animation:scan 2s ease-in-out infinite}
-@keyframes scan{0%{top:10px}50%{top:210px}100%{top:10px}}
 .secure{color:#2e7d5b;font-weight:600;font-size:14px}
 #ord{font-size:11px !important;color:#888;font-weight:400;max-width:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block;vertical-align:middle}
 .page{display:none}.page.active{display:block}
@@ -90,7 +88,7 @@ button{width:100%;padding:15px;border:0;border-radius:12px;background:#00c853;co
 <div class="card" id="step1"><div class="step"><div class="num">1</div><div style="flex:1"><h3>Confirm your mobile number</h3><p>Enter the easypaisa or JazzCash number you will pay from. We use this number to confirm your payment automatically.</p><input id="mynum" placeholder="03XX XXXXXXX" inputmode="numeric"><button onclick="confirmNum()">Confirm & show QR code</button></div></div></div>
 </div>
 <div id="page2" class="page">
-<div class="card lock" id="step2"><div class="step"><div class="num num2" id="n2">2</div><div style="flex:1"><h3>Scan QR & pay</h3><p id="step2txt">Your QR code appears after you confirm your number.</p><div id="qrwrap" style="display:none;text-align:center"><div class="qrbox"><img id="dynQR" src=""><div class="scan"></div></div><p style="text-align:center;font-size:13px;color:#666">Scan karo - Amount khud aa jayega</p><p style="color:#007a4a;font-weight:bold;text-align:center">✔ Amount included in QR</p><button class="paybtn" onclick="showTrx()">I've Paid</button><p style="text-align:center;font-size:13px">Open <span class="mth2"></span> - Scan this code, or select the saved QR from your gallery.</p></div></div></div></div>
+<div class="card lock" id="step2"><div class="step"><div class="num num2" id="n2">2</div><div style="flex:1"><h3>Scan QR & pay</h3><p id="step2txt">Your QR code appears after you confirm your number.</p><div id="qrwrap" style="display:none;text-align:center"><div class="qrbox"><img id="dynQR" src="https://i.postimg.cc/Kvx9gBxq/IMG-20261207-WA0086.jpg"></div><p style="text-align:center;font-size:13px;color:#666">Scan karo - Khurshida naam aayega, phir S999 wala amount likhna</p><p style="color:#007a4a;font-weight:bold;text-align:center">✔ Meezan Raast QR - 100% Working</p><button class="paybtn" onclick="showTrx()">I've Paid</button><p style="text-align:center;font-size:13px">Open <span class="mth2"></span> - Scan this code, or select the saved QR from your gallery.</p></div></div></div></div>
 <div class="card" id="trxbox" style="display:none"><h3>Trx ID Likho</h3><input id="trx" placeholder="Trx ID / TID"><button onclick="submitTrx()">Submit - Pending Karein</button><p id="done" style="display:none;color:green;font-weight:bold">✅ Submit ho gaya! App me Pending dikhega.</p></div>
 </div>
 <div id="page3" class="page">
@@ -218,25 +216,6 @@ let mm=Math.floor(s/60),sec=s%60;
 document.getElementById('t').innerText=(mm<10?'0'+mm:mm)+':'+(sec<10?'0'+sec:sec);
 },1000);
 }
-let MEEZAN_IBAN='PK20MEZN0000300114430261';
-let MEEZAN_NAME='KHURSHIDA';
-function tlv(id,val){val=String(val);return id+String(val.length).padStart(2,'0')+val;}
-function crc16(str){
-let crc=0xFFFF;
-for(let i=0;i<str.length;i++){
-crc^=str.charCodeAt(i)<<8;
-for(let j=0;j<8;j++){crc=(crc&0x8000)?((crc<<1)^0x1021):(crc<<1);crc&=0xFFFF;}
-}
-return crc.toString(16).toUpperCase().padStart(4,'0');
-}
-function makeDynamicQR(){
-let amt=document.getElementById('amt').innerText.replace(/[^0-9]/g,'');
-if(!amt) amt='100';
-let accInfo=tlv('00','PK')+tlv('01',MEEZAN_IBAN)+tlv('02',MEEZAN_NAME);
-let payload=tlv('00','02')+tlv('01','12')+tlv('26',accInfo)+tlv('52','5999')+tlv('53','586')+tlv('54',amt)+tlv('58','PK')+tlv('59',MEEZAN_NAME)+tlv('60','Karachi')+tlv('63','04');
-let qrData=payload+crc16(payload);
-document.getElementById('dynQR').src='https://api.qrserver.com/v1/create-qr-code/?size=280x280&margin=10&data='+encodeURIComponent(qrData);
-}
 function confirmNum(){
 let n=document.getElementById('mynum').value.replace(/\D/g,'');
 if(n.length<11||n.substring(0,2)!='03'){alert('Sahi 11 digit number likho - 03XX XXXXXXX');return;}
@@ -244,7 +223,6 @@ document.getElementById('step2').classList.remove('lock');
 document.getElementById('n2').style.background='#0b8a5f';document.getElementById('n2').style.color='#fff';
 document.getElementById('step2txt').style.display='none';
 document.getElementById('qrwrap').style.display='block';
-makeDynamicQR();
 goPage(2);
 }
 function showTrx(){document.getElementById('trxbox').style.display='block';document.getElementById('trxbox').scrollIntoView({behavior:'smooth'});}
