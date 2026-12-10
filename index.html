@@ -180,7 +180,7 @@ function updateUsdtPay(){
 }
 function applyLang(){
   let isID = CUR==='IDR';
-  let T = isID ? {step1Title:'Nama / Alamat Wallet Anda',step1Txt:'Tulis Nama atau Alamat Wallet',step1Ph:'Nama / Alamat Wallet Anda',confirmBtn:'Confirm & Lihat QR',scanTitle:'Scan QR & Bayar',paidBtn:'Saya Sudah Bayar',trxTitle:'Tulis Trx ID',submitBtn:'Submit - Pending',pendTitle:'Pembayaran Pending',succTitle:'Pembayaran Berhasil'} : {step1Title:'Apna Naam / Wallet Address',step1Txt:'Naam ya Wallet Address likho',step1Ph:'Apna Naam ya Wallet likho',confirmBtn:'Confirm & QR Dekho',scanTitle:'QR Scan Karo & Pay Karo',paidBtn:'Maine Pay Kar Diya',trxTitle:'Trx ID Likho',submitBtn:'Submit - Pending Karo',pendTitle:'Payment Pending Hai',succTitle:'Payment Success'};
+  let T = isID ? {step1Title:'Wallet name',step1Txt:'Wallet name',step1Ph:'Wallet name',confirmBtn:'Confirm & Lihat QR',scanTitle:'Scan QR & Bayar',paidBtn:"I've Paid",trxTitle:'Tulis Trx ID',submitBtn:'Submit - Pending',pendTitle:'Pembayaran Pending',succTitle:'Pembayaran Berhasil'} : {step1Title:'Wallet name',step1Txt:'Wallet name',step1Ph:'Wallet name',confirmBtn:'Confirm & QR Dekho',scanTitle:'QR Scan Karo & Pay Karo',paidBtn:"I've Paid",trxTitle:'Trx ID Likho',submitBtn:'Submit - Pending Karo',pendTitle:'Payment Pending Hai',succTitle:'Payment Success'};
   let e=(id)=>document.getElementById(id);
   if(e('step1Title')&&(m.includes('usdt')||m.includes('binance'))){e('step1Title').innerText=T.step1Title;e('step1Txt').innerText=T.step1Txt;e('mynum').placeholder=T.step1Ph;}
   if(e('confirmBtn'))e('confirmBtn').innerText=T.confirmBtn;
