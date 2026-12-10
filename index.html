@@ -77,19 +77,19 @@ button{width:100%;padding:15px;border:0;border-radius:12px;background:#00c853;co
 <button onclick="closePage()" style="max-width:250px">Close</button>
 </div>
 <div id="mainWrap" style="display:none">
-<div class="top"><div class="logoBox"><img id="mlogo"></div><div class="timer">⏱ <span id="t">14:00</span></div></div>
+<div class="top"><div class="logoBox"><img id="mlogo" onerror="this.style.display='none'"></div><div class="timer">⏱ <span id="t">14:00</span></div></div>
 <div class="head"><div><small>Amount to pay</small><br><span style="color:#666" id="curLbl">PKR</span> <b id="amt"></b><div id="usdtPayBox" style="display:none;margin-top:4px"><b id="usdtPayAmt" style="font-size:30px;color:#00a651">-- USDT</b><div style="font-size:12px;color:#888"><span id="curLbl2">PKR</span> <span id="amtSmall"></span> ka hai</div></div></div><div style="font-size:12px;color:#666">Order: <b id="ord"></b> | <span id="mth"></span></div></div>
 <div id="page1" class="page active">
-<div class="card" id="step1"><div class="step"><div class="num">1</div><div style="flex:1;min-width:0"><h3 id="step1Title">Confirm your mobile number</h3><p id="step1Txt" style="font-size:13px;color:#666;margin:8px 0 0">Enter the DANA / ShopeePay / OVO / GoPay / Bank number</p><input id="mynum" placeholder="08XX XXXX XXXX" inputmode="numeric"><button onclick="confirmNum()">Confirm & show QR code</button></div></div></div>
+<div class="card" id="step1"><div class="step"><div class="num">1</div><div style="flex:1;min-width:0"><h3 id="step1Title">Confirm your mobile number</h3><p id="step1Txt" style="font-size:13px;color:#666;margin:8px 0 0">Enter the DANA / ShopeePay / OVO / GoPay / Bank number</p><input id="mynum" placeholder="08XX XXXX XXXX" inputmode="numeric"><button id="confirmBtn" onclick="confirmNum()">Confirm & show QR code</button></div></div></div>
 </div>
 <div id="page2" class="page">
-<div class="card lock" id="step2"><div class="step"><div class="num num2" id="n2">2</div><div style="flex:1;min-width:0"><h3>Scan QR & pay</h3><div id="qrwrap" style="display:none;text-align:center"><div class="qrbox"><img id="dynQR" fetchpriority="high" decoding="async"></div><div id="usdtAddrBox" style="display:none;background:#fff;border:1px dashed #00c853;border-radius:12px;padding:10px;margin:10px auto;max-width:230px;word-break:break-all;font-size:13px;text-align:left"><b>USDT Address (TR20):</b><br><span id="usdtAddrTxt"></span><br><button onclick="navigator.clipboard.writeText(document.getElementById('usdtAddrTxt').innerText);alert('Address Copy ho gaya')" style="background:#00c853;margin-top:8px">Copy Address</button></div><button class="paybtn" onclick="showTrx()">I've Paid</button></div></div></div></div>
-<div class="card" id="trxbox" style="display:none"><h3>Trx ID Likho</h3><input id="trx" placeholder="Trx ID / TID"><button onclick="submitTrx()">Submit - Pending Karein</button><p id="done" style="display:none;color:green;font-weight:bold">✅ Submit ho gaya! App me Pending dikhega.</p></div>
+<div class="card lock" id="step2"><div class="step"><div class="num num2" id="n2">2</div><div style="flex:1;min-width:0"><h3 id="scanTitle">Scan QR & pay</h3><div id="qrwrap" style="display:none;text-align:center"><div class="qrbox"><img id="dynQR" fetchpriority="high" decoding="async"></div><div id="usdtAddrBox" style="display:none;background:#fff;border:1px dashed #00c853;border-radius:12px;padding:10px;margin:10px auto;max-width:230px;word-break:break-all;font-size:13px;text-align:left"><b>USDT Address (TR20):</b><br><span id="usdtAddrTxt"></span><br><button onclick="navigator.clipboard.writeText(document.getElementById('usdtAddrTxt').innerText);alert('Address Copy ho gaya')" style="background:#00c853;margin-top:8px">Copy Address</button></div><button id="paidBtn" class="paybtn" onclick="showTrx()">I've Paid</button></div></div></div></div>
+<div class="card" id="trxbox" style="display:none"><h3 id="trxTitle">Trx ID Likho</h3><input id="trx" placeholder="Trx ID / TID"><button id="submitBtn" onclick="submitTrx()">Submit - Pending Karein</button><p id="done" style="display:none;color:green;font-weight:bold">✅ Submit ho gaya! App me Pending dikhega.</p></div>
 </div>
 <div id="page3" class="page">
 <div class="card" style="text-align:center">
 <div class="pendIcon">⏳</div>
-<h3 style="text-align:center;font-size:22px;margin-top:10px">Payment Receive Pending</h3>
+<h3 id="pendTitle" style="text-align:center;font-size:22px;margin-top:10px">Payment Receive Pending</h3>
 <div style="background:#fff3cd;border:1px solid #ffd700;border-radius:12px;padding:12px;margin-top:12px;text-align:left;font-size:14px;line-height:1.7">
 <b>Order:</b> <span id="pendOrder"></span><br>
 <b>Amount:</b> <span class="curTxt">PKR</span> <span id="pendAmt"></span><br>
@@ -101,7 +101,7 @@ button{width:100%;padding:15px;border:0;border-radius:12px;background:#00c853;co
 <div id="page4" class="page">
 <div class="card" style="text-align:center">
 <div class="succIcon">✅</div>
-<h3 style="text-align:center;font-size:24px;margin-top:10px;color:#00a651">Payment Success</h3>
+<h3 id="succTitle" style="text-align:center;font-size:24px;margin-top:10px;color:#00a651">Payment Success</h3>
 <div style="background:#e8f9ef;border:1px solid #00c853;border-radius:12px;padding:12px;margin-top:12px;text-align:left;font-size:14px;line-height:1.7">
 <b>Order:</b> <span id="succOrder"></span><br>
 <b>Amount:</b> <span class="curTxt">PKR</span> <span id="succAmt"></span><br>
@@ -130,8 +130,8 @@ const JAZZ_LOGO = "https://cdn.shopify.com/s/files/1/0687/2367/1093/files/Jazzca
 const EASY_LOGO = "https://seeklogo.com/images/E/easypaisa-logo-6B03C216AD-seeklogo.com.png";
 const OVO_LOGO = "https://d3nglpcg1mlj3k.cloudfront.net/BankList/18/OVO.webp";
 const GOPAY_LOGO = "https://images.seeklogo.com/logo-png/33/1/gopay-logo-png_seeklogo-338233.png";
-const USDT_LOGO = "https://cryptologos.cc/logos/tether-usdt-logo.png";
-const BINANCE_LOGO = "https://cryptologos.cc/logos/bnb-bnb-logo.png";
+const USDT_LOGO = "https://assets.coingecko.com/coins/images/325/large/Tether.png";
+const BINANCE_LOGO = "https://assets.coingecko.com/coins/images/825/large/bnb-icon2_2x.png";
 function closePage(){
 try{window.open('','_self').close();}catch(e){}
 try{window.close();}catch(e){}
@@ -178,6 +178,19 @@ function updateUsdtPay(){
     document.getElementById('amt').style.color='';
   }
 }
+function applyLang(){
+  let isID = CUR==='IDR';
+  let T = isID ? {step1Title:'Nama / Alamat Wallet Anda',step1Txt:'Tulis Nama atau Alamat Wallet',step1Ph:'Nama / Alamat Wallet Anda',confirmBtn:'Confirm & Lihat QR',scanTitle:'Scan QR & Bayar',paidBtn:'Saya Sudah Bayar',trxTitle:'Tulis Trx ID',submitBtn:'Submit - Pending',pendTitle:'Pembayaran Pending',succTitle:'Pembayaran Berhasil'} : {step1Title:'Apna Naam / Wallet Address',step1Txt:'Naam ya Wallet Address likho',step1Ph:'Apna Naam ya Wallet likho',confirmBtn:'Confirm & QR Dekho',scanTitle:'QR Scan Karo & Pay Karo',paidBtn:'Maine Pay Kar Diya',trxTitle:'Trx ID Likho',submitBtn:'Submit - Pending Karo',pendTitle:'Payment Pending Hai',succTitle:'Payment Success'};
+  let e=(id)=>document.getElementById(id);
+  if(e('step1Title')&&(m.includes('usdt')||m.includes('binance'))){e('step1Title').innerText=T.step1Title;e('step1Txt').innerText=T.step1Txt;e('mynum').placeholder=T.step1Ph;}
+  if(e('confirmBtn'))e('confirmBtn').innerText=T.confirmBtn;
+  if(e('scanTitle'))e('scanTitle').innerText=T.scanTitle;
+  if(e('paidBtn'))e('paidBtn').innerText=T.paidBtn;
+  if(e('trxTitle'))e('trxTitle').innerText=T.trxTitle;
+  if(e('submitBtn'))e('submitBtn').innerText=T.submitBtn;
+  if(e('pendTitle'))e('pendTitle').innerText=T.pendTitle;
+  if(e('succTitle'))e('succTitle').innerText=T.succTitle;
+}
 function setCurrency(){
   let curParam=(p.get('cur')||'').toUpperCase();
   if(curParam==='IDR'||curParam==='PKR'){CUR=curParam;}
@@ -186,6 +199,7 @@ function setCurrency(){
   document.querySelectorAll('.curTxt').forEach(e=>e.innerText=CUR);
   document.getElementById('loadAmt').innerText = CUR+' '+(p.get('amount')||'--')+' • '+(p.get('method')||'');
   updateUsdtPay();
+  applyLang();
 }
 function getQRForMethod(mm){
   mm=(mm||'').toLowerCase();
@@ -197,10 +211,8 @@ function getQRForMethod(mm){
 function setStep1ForMethod(mm){
   let inp=document.getElementById('mynum');
   if(mm.includes('usdt')||mm.includes('binance')){
-    document.getElementById('step1Title').innerText='Confirm your USDT wallet';
-    document.getElementById('step1Txt').innerText='Apna USDT (TR20) Wallet Address likho - Jahan se tumne bheja hai - Binance se bheja hai to bhi yahi likho';
-    inp.placeholder='Apna USDT Address - 0x...';
     inp.inputMode='text';
+    applyLang();
     return;
   }
   if(mm.includes('dana')||mm.includes('shopee')||mm.includes('ovo')||mm.includes('gopay')||mm.includes('idr')){
@@ -286,7 +298,7 @@ document.getElementById('t').innerText=(mm<10?'0'+mm:mm)+':'+(sec<10?'0'+sec:sec
 function confirmNum(){
 if(m.includes('usdt')||m.includes('binance')){
   let w=document.getElementById('mynum').value.trim();
-  if(w.length<20||(!w.startsWith('T')&&!w.startsWith('0x'))){alert('Sahi USDT Address likho');return;}
+  if(w.length<3){alert(CUR==='IDR'?'Tulis Nama / Alamat Wallet':'Naam / Wallet likho');return;}
   document.getElementById('step2').classList.remove('lock');
   document.getElementById('n2').style.background='#0b8a5f';document.getElementById('n2').style.color='#fff';
   document.getElementById('dynQR').src=getQRForMethod(m);
